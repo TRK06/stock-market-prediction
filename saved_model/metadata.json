@@ -1,0 +1,29 @@
+{
+    "best_model_name": "LogisticRegression",
+    "feature_names": [
+        "RSI_14",
+        "Stoch_K",
+        "Stoch_D",
+        "Daily_Return",
+        "Volatility_20d",
+        "Close_to_SMA20",
+        "Close_to_SMA50",
+        "Close_to_EMA12",
+        "Close_to_EMA26",
+        "Close_to_BBMiddle",
+        "BB_Width",
+        "BB_Position",
+        "MACD_scaled",
+        "MACD_Signal_scaled",
+        "MACD_Hist_scaled",
+        "ATR_scaled",
+        "OBV_zscore"
+    ],
+    "metrics": {
+        "Accuracy": 0.4909,
+        "Precision": 0.391,
+        "Recall": 0.3919,
+        "F1": 0.3879,
+        "ROC_AUC": 0.6076
+    }
+}

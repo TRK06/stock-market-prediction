@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity QuantEngine | NIFTY 50 & Real Stocks AI</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Glassmorphism Styles -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fa-solid fa-chart-line-up me-2 text-violet fs-4"></i>
+                <div>
+                    <span class="gradient-text font-outfit fw-bold">ANTIGRAVITY</span>
+                    <span class="text-muted fw-light font-outfit ms-1">QuantEngine</span>
+                    <span class="badge bg-violet-subtle text-info ms-2 fs-9 font-outfit border border-secondary">NIFTY 50 LIVE</span>
+                </div>
+            </a>
+            
+            <form class="d-flex search-box-container position-relative" id="ticker-search-form" autocomplete="off">
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" class="form-control bg-transparent border-start-0 text-white font-inter" id="ticker-input" placeholder="Search NIFTY 50 & Indian stocks (e.g. RELIANCE, TCS, NIFTY50)..." value="RELIANCE" required>
+                    <button class="btn btn-violet" type="submit" id="btn-search-analyze">Analyze</button>
+                </div>
+                <!-- Autocomplete Dropdown List -->
+                <div class="search-autocomplete-list d-none" id="autocomplete-list"></div>
+            </form>
+        </div>
+    </nav>
+
+    <!-- NIFTY 50 Live Quick-Switch Ribbon -->
+    <div class="nifty-ribbon px-4 py-2 border-bottom">
+        <div class="container-fluid px-0 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="d-flex align-items-center flex-wrap gap-2 overflow-auto py-1 nifty-pills-container" id="quick-chips-container">
+                <span class="badge bg-violet text-white px-2 py-1 fs-9 font-outfit text-uppercase tracking-wider">
+                    <i class="fa-solid fa-bolt me-1"></i> NIFTY 50
+                </span>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="^NSEI">
+                    <i class="fa-solid fa-chart-pie me-1 text-cyan"></i> NIFTY 50
+                </button>
+                <button type="button" class="btn btn-sm btn-nifty-chip active" data-ticker="RELIANCE">RELIANCE</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="TCS">TCS</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="HDFCBANK">HDFCBANK</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="ICICIBANK">ICICIBANK</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="INFY">INFY</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="BHARTIARTL">BHARTIARTL</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="ITC">ITC</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="SBIN">SBIN</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="TATAMOTORS">TATAMOTORS</button>
+                <button type="button" class="btn btn-sm btn-nifty-chip" data-ticker="LT">LT</button>
+            </div>
+            <div>
+                <button type="button" class="btn btn-sm btn-outline-cyan" data-bs-toggle="modal" data-bs-target="#nifty50Modal">
+                    <i class="fa-solid fa-list-ul me-1"></i> Browse All 50 Stocks
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container-fluid px-4 py-4">
+        
+        <!-- Alerts for Error Handling -->
+        <div class="alert alert-danger d-none" id="error-alert" role="alert">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i> <span id="error-message">Error fetching stock data.</span>
+        </div>
+
+        <div class="row g-4">
+            
+            <!-- LEFT PANEL: Ticker Stats & Signal -->
+            <div class="col-xl-4 col-lg-5">
+                <div class="d-flex flex-column h-100 g-4">
+                    
+                    <!-- Signal & Quote Card -->
+                    <div class="glass-card mb-4" id="quote-card">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <h1 class="stock-ticker font-outfit mb-0" id="display-ticker">-</h1>
+                                    <span class="badge bg-dark border border-secondary text-info fs-8" id="display-symbol">-</span>
+                                </div>
+                                <div class="text-white-50 fs-7 font-inter mt-1 fw-medium" id="display-company-name">-</div>
+                                <span class="stock-sector text-muted fs-8" id="display-sector">-</span>
+                            </div>
+                            <span class="badge signal-badge" id="display-signal">-</span>
+                        </div>
+                        
+                        <div class="d-flex align-items-baseline mb-4">
+                            <span class="stock-price font-outfit me-3" id="display-price">₹0.00</span>
+                            <span class="stock-change font-inter" id="display-change">0.00 (0.00%)</span>
+                        </div>
+                        
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="metric-box text-center">
+                                    <span class="metric-label d-block mb-1 text-muted fs-8">CONFIDENCE</span>
+                                    <div class="progress-circle-container position-relative d-inline-block">
+                                        <div class="metric-value font-outfit" id="display-confidence">0%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-box text-center">
+                                    <span class="metric-label d-block mb-1 text-muted fs-8">RISK SCORE</span>
+                                    <div class="metric-value font-outfit text-warning fs-3 mt-1" id="display-risk">-</div>
+                                    <span class="badge risk-badge mt-1" id="display-risk-cat">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Indicators Checklist -->
+                    <div class="glass-card mb-4 flex-grow-1">
+                        <h5 class="card-title font-outfit mb-3"><i class="fa-solid fa-list-check me-2 text-violet"></i>Technical Summary</h5>
+                        <div class="table-responsive">
+                            <table class="table table-borderless text-white mb-0 align-middle">
+                                <thead>
+                                    <tr class="text-muted border-bottom border-dark fs-8">
+                                        <th>INDICATOR</th>
+                                        <th>VALUE</th>
+                                        <th>SIGNAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="fs-7 font-inter" id="indicators-tbody">
+                                    <tr>
+                                        <td>RSI (14)</td>
+                                        <td id="val-rsi">-</td>
+                                        <td id="sig-rsi">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MACD</td>
+                                        <td id="val-macd">-</td>
+                                        <td id="sig-macd">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bollinger Bands</td>
+                                        <td id="val-bb">-</td>
+                                        <td id="sig-bb">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Stochastic Oscillator</td>
+                                        <td id="val-stoch">-</td>
+                                        <td id="sig-stoch">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ATR Volatility</td>
+                                        <td id="val-atr">-</td>
+                                        <td class="text-muted">Neutral</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Explainable AI (SHAP) Panel -->
+                    <div class="glass-card">
+                        <h5 class="card-title font-outfit mb-2"><i class="fa-solid fa-brain me-2 text-violet"></i>Explainable AI (SHAP)</h5>
+                        <p class="text-muted fs-8 mb-3">Top features pushing the AI model toward BUY (green) or SELL (red).</p>
+                        <div class="shap-chart-container" style="position: relative; height: 220px;">
+                            <canvas id="shapChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Chart, Portfolio, Performance -->
+            <div class="col-xl-8 col-lg-7">
+                <div class="d-flex flex-column h-100 g-4">
+
+                    <!-- Interactive Main Chart Card -->
+                    <div class="glass-card mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <h5 class="card-title font-outfit mb-0"><i class="fa-solid fa-chart-area me-2 text-violet"></i>Interactive Chart & Indicators</h5>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-outline-violet active" id="btn-chart-price">Price</button>
+                                <button type="button" class="btn btn-outline-violet" id="btn-chart-rsi">RSI</button>
+                                <button type="button" class="btn btn-outline-violet" id="btn-chart-macd">MACD</button>
+                                <button type="button" class="btn btn-outline-violet" id="btn-chart-stoch">Stoch</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Chart Window -->
+                        <div class="main-chart-wrapper" style="position: relative; height: 350px;">
+                            <canvas id="mainStockChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Row for Portfolio Diversification & Model Comparison -->
+                    <div class="row g-4 mb-4">
+                        
+                        <!-- Portfolio Diversification Suggestion -->
+                        <div class="col-md-6">
+                            <div class="glass-card h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title font-outfit mb-0"><i class="fa-solid fa-folder-open me-2 text-violet"></i>Portfolio Builder</h5>
+                                    <button class="btn btn-link text-info text-decoration-none fs-9 p-0" id="btn-preset-nifty" type="button">
+                                        <i class="fa-solid fa-rotate-left me-1"></i>Reset NIFTY 50
+                                    </button>
+                                </div>
+                                <p class="text-muted fs-8 mb-3">Add NIFTY tickers separated by commas to get a risk-parity portfolio suggestion.</p>
+                                
+                                <div class="input-group input-group-sm mb-3">
+                                    <input type="text" class="form-control bg-transparent text-white" id="portfolio-input" value="RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK, ITC, LT, BHARTIARTL" placeholder="e.g. RELIANCE, TCS, HDFCBANK, INFY">
+                                    <button class="btn btn-violet btn-sm" id="btn-build-portfolio" type="button">Optimize</button>
+                                </div>
+
+                                <div class="row align-items-center">
+                                    <div class="col-6">
+                                        <div style="position: relative; height: 160px;">
+                                            <canvas id="portfolioChart"></canvas>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="portfolio-list-wrapper overflow-auto" style="max-height: 160px;" id="portfolio-list">
+                                            <span class="text-muted fs-8">Submit tickers to calculate diversification.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Model Comparison Details -->
+                        <div class="col-md-6">
+                            <div class="glass-card h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title font-outfit mb-0"><i class="fa-solid fa-robot me-2 text-violet"></i>Model Comparison</h5>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button type="button" class="btn btn-outline-violet active btn-sm" id="btn-show-table">Metrics</button>
+                                        <button type="button" class="btn btn-outline-violet btn-sm" id="btn-show-cm">Matrix</button>
+                                        <button type="button" class="btn btn-outline-violet btn-sm" id="btn-show-roc">ROC</button>
+                                    </div>
+                                </div>
+
+                                <!-- Metric Table -->
+                                <div id="model-comparison-table-view" class="table-responsive" style="max-height: 180px;">
+                                    <table class="table table-borderless text-white align-middle mb-0 text-center fs-8">
+                                        <thead>
+                                            <tr class="text-muted border-bottom border-dark">
+                                                <th class="text-start">Model</th>
+                                                <th>Accuracy</th>
+                                                <th>Precision</th>
+                                                <th>Recall</th>
+                                                <th>F1</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="metrics-tbody" class="font-inter">
+                                            <tr><td colspan="5" class="text-muted">Loading metrics...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- CM View (Image) -->
+                                <div id="model-cm-view" class="d-none text-center">
+                                    <img id="cm-image" src="/static/confusion_matrix.png" alt="Confusion Matrix" class="img-fluid rounded border border-dark" style="max-height: 170px;">
+                                </div>
+
+                                <!-- ROC View (Image) -->
+                                <div id="model-roc-view" class="d-none text-center">
+                                    <img id="roc-image" src="/static/roc_curve.png" alt="ROC Curves" class="img-fluid rounded border border-dark" style="max-height: 170px;">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Audit Log Database Table -->
+                    <div class="glass-card flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title font-outfit mb-0"><i class="fa-solid fa-clock-rotate-left me-2 text-violet"></i>Audit Log: Recent Request History</h5>
+                            <span class="badge bg-secondary-subtle text-muted fs-9 font-inter">Live SQLite DB</span>
+                        </div>
+                        <div class="table-responsive" style="max-height: 150px;">
+                            <table class="table table-borderless text-white align-middle mb-0 fs-8">
+                                <thead>
+                                    <tr class="text-muted border-bottom border-dark">
+                                        <th>TIMESTAMP</th>
+                                        <th>STOCK / TICKER</th>
+                                        <th>PRICE</th>
+                                        <th>RECOMMENDATION</th>
+                                        <th>CONFIDENCE</th>
+                                        <th>RISK SCORE</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="audit-tbody" class="font-inter">
+                                    <tr><td colspan="6" class="text-muted text-center">No queries run yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Modal: All 50 NIFTY 50 Stocks Explorer -->
+    <div class="modal fade" id="nifty50Modal" tabindex="-1" aria-labelledby="nifty50ModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content glass-card border-violet">
+                <div class="modal-header border-bottom border-dark">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-violet fs-4"></i>
+                        <div>
+                            <h5 class="modal-title font-outfit fw-bold text-white mb-0" id="nifty50ModalLabel">NIFTY 50 Real Stocks Directory</h5>
+                            <small class="text-muted fs-8 font-inter">Select any real NSE constituent stock or benchmark index to run AI quantitative prediction</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <!-- Search & Filter Controls -->
+                    <div class="row g-3 mb-4 align-items-center">
+                        <div class="col-md-5">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-dark border-secondary text-muted"><i class="fa-solid fa-search"></i></span>
+                                <input type="text" class="form-control bg-dark border-secondary text-white font-inter" id="modal-stock-filter" placeholder="Filter by symbol or company name...">
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="d-flex flex-wrap gap-1" id="sector-filter-buttons">
+                                <button type="button" class="btn-sector-filter active" data-sector="ALL">All (50)</button>
+                                <button type="button" class="btn-sector-filter" data-sector="Financial Services">Banking & Finance</button>
+                                <button type="button" class="btn-sector-filter" data-sector="Information Technology">IT</button>
+                                <button type="button" class="btn-sector-filter" data-sector="Energy">Energy</button>
+                                <button type="button" class="btn-sector-filter" data-sector="Automobile">Automobile</button>
+                                <button type="button" class="btn-sector-filter" data-sector="Consumer Goods">Consumer / FMCG</button>
+                                <button type="button" class="btn-sector-filter" data-sector="Healthcare">Pharma</button>
+                                <button type="button" class="btn-sector-filter" data-sector="Metals & Mining">Metals</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 50 Stocks Cards Grid -->
+                    <div class="row g-3" id="nifty-stocks-grid">
+                        <div class="col-12 text-center text-muted py-4">Loading NIFTY 50 stocks...</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-dark py-2">
+                    <span class="text-muted fs-8 me-auto"><i class="fa-solid fa-circle-info text-info me-1"></i> Data sourced live via Yahoo Finance for National Stock Exchange of India (NSE).</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Dashboard Logic -->
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

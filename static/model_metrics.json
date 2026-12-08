@@ -1,0 +1,37 @@
+{
+    "RandomForest": {
+        "Accuracy": 0.4607,
+        "Precision": 0.3731,
+        "Recall": 0.3744,
+        "F1": 0.3729,
+        "ROC_AUC": 0.5506
+    },
+    "XGBoost": {
+        "Accuracy": 0.5167,
+        "Precision": 0.3863,
+        "Recall": 0.3721,
+        "F1": 0.3596,
+        "ROC_AUC": 0.5668
+    },
+    "LightGBM": {
+        "Accuracy": 0.5377,
+        "Precision": 0.3886,
+        "Recall": 0.3707,
+        "F1": 0.3459,
+        "ROC_AUC": 0.5773
+    },
+    "LogisticRegression": {
+        "Accuracy": 0.4909,
+        "Precision": 0.391,
+        "Recall": 0.3919,
+        "F1": 0.3879,
+        "ROC_AUC": 0.6076
+    },
+    "SVM": {
+        "Accuracy": 0.4601,
+        "Precision": 0.383,
+        "Recall": 0.3828,
+        "F1": 0.3826,
+        "ROC_AUC": 0.595
+    }
+}

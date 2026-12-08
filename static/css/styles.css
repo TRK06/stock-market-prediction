@@ -1,0 +1,347 @@
+/* Root Custom Properties */
+:root {
+    --bg-dark: #0a0b0d;
+    --bg-card: rgba(18, 22, 33, 0.45);
+    --border-color: rgba(255, 255, 255, 0.06);
+    --violet: #8c3eff;
+    --violet-glow: rgba(140, 62, 255, 0.25);
+    --cyan: #00d2ff;
+    --cyan-glow: rgba(0, 210, 255, 0.25);
+    --emerald: #10b981;
+    --rose: #ef4444;
+    --amber: #f59e0b;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+}
+
+/* Base Body Styling */
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(140, 62, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 210, 255, 0.08) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Typography Classes */
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #b380ff, #00d2ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-violet {
+    color: var(--violet);
+}
+
+/* Navigation Bar */
+.navbar {
+    background: rgba(10, 11, 13, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 2rem;
+}
+
+/* Search Box glassmorphism */
+.search-box-container {
+    width: 320px;
+}
+.search-box-container .input-group {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.search-box-container .input-group:focus-within {
+    border-color: var(--violet);
+    box-shadow: 0 0 10px var(--violet-glow);
+}
+.search-box-container input:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.btn-violet {
+    background: var(--violet);
+    border: none;
+    color: #fff;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.btn-violet:hover {
+    background: #9d56ff;
+    box-shadow: 0 0 12px var(--violet-glow);
+    color: #fff;
+}
+
+.btn-outline-violet {
+    color: var(--violet);
+    border-color: var(--violet);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+.btn-outline-violet:hover, .btn-outline-violet.active {
+    background-color: var(--violet);
+    border-color: var(--violet);
+    color: #fff;
+    box-shadow: 0 0 10px var(--violet-glow);
+}
+
+/* Premium Glassmorphism Cards */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Ticker Detail Details */
+.stock-ticker {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.stock-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+/* Glowing Recommendation Badges */
+.signal-badge {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+}
+.badge-buy {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--emerald);
+    border: 1px solid var(--emerald);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+}
+.badge-sell {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.15);
+}
+.badge-hold {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+}
+
+.risk-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+}
+.risk-low {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.risk-medium {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--amber);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+.risk-high {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--rose);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Metric Display Blocks */
+.metric-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem 0.5rem;
+}
+.progress-circle-container {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(var(--bg-dark) 55%, transparent 60%),
+                conic-gradient(var(--violet) 0deg, rgba(255, 255, 255, 0.05) 0deg);
+}
+.metric-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Table Style Overrides */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+}
+.table > :not(caption) > * > * {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 0.65rem 0.5rem;
+}
+tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.01) !important;
+}
+
+/* Custom Scrollbar for Audit Table & Lists */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--violet);
+}
+
+/* Ticker text lists */
+.portfolio-item {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+.portfolio-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* NIFTY 50 Ribbon & Quick-Switch Chips */
+.nifty-ribbon {
+    background: rgba(14, 17, 26, 0.85);
+    backdrop-filter: blur(8px);
+    border-color: var(--border-color) !important;
+}
+.nifty-pills-container::-webkit-scrollbar {
+    height: 3px;
+}
+.btn-nifty-chip {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+.btn-nifty-chip:hover, .btn-nifty-chip.active {
+    background: rgba(140, 62, 255, 0.25);
+    border-color: var(--violet);
+    color: #fff;
+    box-shadow: 0 0 10px var(--violet-glow);
+}
+.btn-outline-cyan {
+    color: var(--cyan);
+    border-color: rgba(0, 210, 255, 0.4);
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.btn-outline-cyan:hover {
+    background: rgba(0, 210, 255, 0.15);
+    border-color: var(--cyan);
+    color: #fff;
+    box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+/* Autocomplete search dropdown */
+.search-box-container {
+    position: relative;
+}
+.search-autocomplete-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #111420;
+    border: 1px solid var(--violet);
+    border-radius: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+    z-index: 1050;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+}
+.autocomplete-item {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background 0.15s ease;
+}
+.autocomplete-item:hover, .autocomplete-item.active {
+    background: rgba(140, 62, 255, 0.25);
+}
+
+/* NIFTY Modal styling */
+.modal-content.glass-card {
+    background: rgba(15, 18, 28, 0.96);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(140, 62, 255, 0.3);
+}
+.stock-grid-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.stock-grid-card:hover {
+    background: rgba(140, 62, 255, 0.15);
+    border-color: var(--violet);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(140, 62, 255, 0.2);
+}
+.badge-sector {
+    font-size: 0.68rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+}
+.btn-sector-filter {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    background: transparent;
+    transition: all 0.2s ease;
+}
+.btn-sector-filter:hover, .btn-sector-filter.active {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: #fff;
+}

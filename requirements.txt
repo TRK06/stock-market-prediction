@@ -1,0 +1,13 @@
+flask
+pandas
+numpy
+matplotlib
+plotly
+seaborn
+yfinance
+joblib
+xgboost
+lightgbm
+scikit-learn
+shap
+pytest
